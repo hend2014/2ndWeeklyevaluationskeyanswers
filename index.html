@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2nd Secondary English — Answer Key 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0D1F3C;
+            --teal: #00B4D8;
+            --gold: #FFB703;
+            --green: #06D6A0;
+            --coral: #EF476F;
+            --purple: #9B5DE5;
+            --glass: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.11);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--navy);
+            color: #E8EDF5;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(0, 180, 216, .09) 0%, transparent 60%),
+                        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(155, 93, 229, .09) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #0D1F3C, #1A3A5C, #0D2B3E);
+            border-bottom: 2px solid var(--teal);
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--purple), var(--teal), var(--gold), var(--green));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(26px, 6vw, 52px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--teal) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        /* Fixed HUD */
+        .sound-btn {
+            position: fixed; top: 18px; right: 18px; z-index: 100;
+            background: var(--glass); border: 1px solid var(--border);
+            backdrop-filter: blur(10px); border-radius: 50%;
+            width: 48px; height: 48px; cursor: pointer; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform .2s;
+        }
+
+        .score-pill {
+            position: fixed; top: 18px; left: 18px; z-index: 100;
+            background: var(--glass); border: 1px solid var(--border);
+            backdrop-filter: blur(10px); border-radius: 20px;
+            padding: 8px 15px; font-family: 'Space Mono', monospace;
+            font-size: 12px; color: var(--green);
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(13, 31, 60, 0.96); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex; overflow-x: auto; gap: 4px; padding: 10px 18px;
+            scrollbar-width: none;
+        }
+
+        .tab-btn {
+            flex-shrink: 0; background: transparent; border: 1px solid transparent;
+            color: rgba(255, 255, 255, .4); padding: 8px 18px; border-radius: 20px;
+            cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap;
+        }
+
+        .tab-btn.active { background: linear-gradient(135deg, var(--teal), var(--purple)); color: #fff; }
+
+        /* Content Area */
+        .main { max-width: 900px; margin: 0 auto; padding: 30px 20px 100px; position: relative; z-index: 1; }
+        .week-panel { display: none; animation: slideUp 0.4s ease-out; }
+        .week-panel.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sec-title {
+            font-size: 11px; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: rgba(255,255,255,0.4);
+            margin: 25px 0 12px; display: flex; align-items: center; gap: 8px;
+        }
+        .sec-title::before { content: '◆'; color: var(--teal); }
+
+        .reveal-all-btn {
+            width: 100%; background: rgba(6, 214, 160, 0.1); border: 1px solid var(--green);
+            color: var(--green); padding: 12px; border-radius: 12px; font-weight: 700;
+            cursor: pointer; margin-bottom: 25px; transition: all 0.2s;
+        }
+
+        .group-banner { display: flex; align-items: center; gap: 12px; margin: 30px 0 15px; }
+        .group-pill {
+            background: linear-gradient(135deg, var(--gold), var(--coral)); color: #0D1F3C;
+            font-weight: 700; font-size: 10px; padding: 4px 12px; border-radius: 20px;
+            text-transform: uppercase; font-family: 'Space Mono', monospace;
+        }
+        .group-line { flex: 1; height: 1px; background: var(--border); }
+
+        /* Card System */
+        .card-item {
+            background: var(--glass); border: 1px solid var(--border);
+            border-radius: 14px; margin-bottom: 12px; transition: all 0.2s;
+            cursor: pointer;
+        }
+        .card-item:hover { border-color: rgba(0, 180, 216, 0.3); transform: translateX(3px); }
+        .card-item.revealed { border-color: var(--green); cursor: default; }
+
+        .q-top { padding: 14px 18px; display: flex; gap: 12px; }
+        .q-num {
+            background: rgba(0, 180, 216, 0.1); color: var(--teal);
+            font-family: 'Space Mono', monospace; padding: 2px 8px; border-radius: 6px;
+            font-size: 11px; height: fit-content;
+        }
+        .q-text { font-size: 14px; line-height: 1.5; flex: 1; color: rgba(255,255,255,0.9); }
+
+        .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 18px 18px 45px; }
+        .choice {
+            padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+            font-size: 13px; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.02);
+            transition: all 0.2s;
+        }
+        .choice.correct { background: rgba(6, 214, 160, 0.22) !important; border-color: var(--green) !important; color: var(--green) !important; font-weight: 700; }
+        .choice.wrong { background: rgba(239, 71, 111, 0.3) !important; border-color: var(--coral) !important; color: #fff !important; animation: shake 0.4s ease; }
+        
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+        /* Specialized Boxes */
+        .rw-box { padding: 14px 18px; }
+        .rw-bracket { color: var(--gold); font-family: 'Space Mono', monospace; font-size: 12px; margin-left: 8px; }
+        .rw-ans { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--green); font-weight: 600; display: none; }
+        .revealed .rw-ans { display: block; animation: fadeIn 0.3s; }
+
+        .trans-box { padding: 16px 18px; }
+        .trans-label { font-size: 10px; color: var(--gold); margin-bottom: 6px; font-family: 'Space Mono', monospace; text-transform: uppercase; }
+        .trans-ans { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.1); color: var(--green); display: none; }
+        .revealed .trans-ans { display: block; animation: fadeIn 0.3s; }
+
+        .reading-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(239, 71, 111, 0.1); border: 1px solid rgba(239, 71, 111, 0.3);
+            color: var(--coral); padding: 5px 12px; border-radius: 20px;
+            font-size: 10px; font-family: 'Space Mono', monospace; margin-bottom: 15px;
+        }
+
+        /* Progress Footer */
+        .progress-bar { position: fixed; bottom: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.05); z-index: 1000; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); width: 0%; transition: width 0.3s; }
+
+        @media (max-width: 600px) { .choices { grid-template-columns: 1fr; padding-left: 18px; } .hero { padding: 40px 15px; } }
+    </style>
+</head>
+<body>
+
+<div class="score-pill">✅ <span id="score">0</span> revealed</div>
+<button class="sound-btn" id="soundBtn">🔊</button>
+
+<header class="hero">
+    <h1>2nd Secondary<br>English Review</h1>
+    <div style="font-size: 12px; color: var(--teal); margin-top: 10px; letter-spacing: 1px;">TERM 2 · ANSWER KEY 2026</div>
+</header>
+
+<nav class="nav-tabs">
+    <button class="tab-btn active" onclick="showWeek(1, this)">📅 Week 1</button>
+    <button class="tab-btn" onclick="showWeek(2, this)">📅 Week 2</button>
+    <button class="tab-btn" onclick="showWeek(3, this)">📅 Week 3</button>
+    <button class="tab-btn" onclick="showWeek(4, this)">📅 Week 4</button>
+    <button class="tab-btn" onclick="showWeek(5, this)">📅 Week 5</button>
+    <button class="tab-btn" onclick="showWeek(6, this)">📅 Week 6</button>
+</nav>
+
+<main class="main">
+    <!-- Week 1 Panels -->
+    <div class="week-panel active" id="week1">
+        <button class="reveal-all-btn" onclick="revealAll('week1')">⚡ Reveal Week 1</button>
+        <div class="sec-title">Standard MCQ</div><div id="w1q"></div>
+        <div class="group-banner"><div class="group-pill">Group A</div><div class="group-line"></div></div><div id="w1ga"></div>
+        <div class="group-banner"><div class="group-pill">Group B</div><div class="group-line"></div></div><div id="w1gb"></div>
+        <div class="group-banner"><div class="group-pill">Group C</div><div class="group-line"></div></div><div id="w1gc"></div>
+    </div>
+
+    <!-- Week 2 Panels -->
+    <div class="week-panel" id="week2">
+        <button class="reveal-all-btn" onclick="revealAll('week2')">⚡ Reveal Week 2</button>
+        <div class="sec-title">Standard MCQ</div><div id="w2q"></div>
+        <div class="reading-badge">📖 Reading: Egyptian Students</div><div id="w2read"></div>
+        <div class="group-banner"><div class="group-pill">Group A</div><div class="group-line"></div></div><div id="w2ga"></div>
+        <div class="group-banner"><div class="group-pill">Group B</div><div class="group-line"></div></div><div id="w2gb"></div>
+        <div class="group-banner"><div class="group-pill">Group C</div><div class="group-line"></div></div><div id="w2gc"></div>
+    </div>
+
+    <!-- Week 3 Panels -->
+    <div class="week-panel" id="week3">
+        <button class="reveal-all-btn" onclick="revealAll('week3')">⚡ Reveal Week 3</button>
+        <div class="sec-title">Standard MCQ</div><div id="w3q"></div>
+        <div class="reading-badge">📖 Reader: Phileas Fogg</div><div id="w3reader"></div>
+        <div class="group-banner"><div class="group-pill">Group A (Rewrite)</div><div class="group-line"></div></div><div id="w3ga"></div>
+        <div class="group-banner"><div class="group-pill">Group B (Rewrite)</div><div class="group-line"></div></div><div id="w3gb"></div>
+        <div class="group-banner"><div class="group-pill">Group C (Rewrite)</div><div class="group-line"></div></div><div id="w3gc"></div>
+    </div>
+
+    <!-- Week 4 Panels -->
+    <div class="week-panel" id="week4">
+        <button class="reveal-all-btn" onclick="revealAll('week4')">⚡ Reveal Week 4</button>
+        <div class="sec-title">Standard MCQ</div><div id="w4q"></div>
+        <div class="sec-title">Translations</div><div id="w4trans"></div>
+        <div class="group-banner"><div class="group-pill">Group A</div><div class="group-line"></div></div><div id="w4ga"></div>
+        <div class="group-banner"><div class="group-pill">Group B</div><div class="group-line"></div></div><div id="w4gb"></div>
+        <div class="group-banner"><div class="group-pill">Group C</div><div class="group-line"></div></div><div id="w4gc"></div>
+    </div>
+
+    <!-- Week 5 Panels -->
+    <div class="week-panel" id="week5">
+        <button class="reveal-all-btn" onclick="revealAll('week5')">⚡ Reveal Week 5</button>
+        <div class="sec-title">Performance MCQ</div><div id="w5perf"></div>
+        <div class="reading-badge">📖 Reading: The Cottage Story</div><div id="w5read"></div>
+        <div class="group-banner"><div class="group-pill">Group A (Rewrite)</div><div class="group-line"></div></div><div id="w5ga"></div>
+        <div class="group-banner"><div class="group-pill">Group B (Rewrite)</div><div class="group-line"></div></div><div id="w5gb"></div>
+        <div class="group-banner"><div class="group-pill">Group C (Rewrite)</div><div class="group-line"></div></div><div id="w5gc"></div>
+    </div>
+
+    <!-- Week 6 Panels -->
+    <div class="week-panel" id="week6">
+        <button class="reveal-all-btn" onclick="revealAll('week6')">⚡ Reveal Week 6</button>
+        <div class="sec-title">Performance MCQ</div><div id="w6perf"></div>
+        <div class="reading-badge">📖 Homework: Synonyms & Antonyms</div><div id="w6hw"></div>
+        <div class="group-banner"><div class="group-pill">Group A</div><div class="group-line"></div></div><div id="w6ga"></div>
+        <div class="group-banner"><div class="group-pill">Group B</div><div class="group-line"></div></div><div id="w6gb"></div>
+        <div class="group-banner"><div class="group-pill">Group C</div><div class="group-line"></div></div><div id="w6gc"></div>
+    </div>
+</main>
+
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<script>
+    let soundOn = true;
+    let score = 0;
+    let totalQuestions = 0;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freqs, type = 'sine', volume = 0.1) {
+        if (!soundOn) return;
+        const now = audioCtx.currentTime;
+        freqs.forEach(([f, start, duration]) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(f, now + start);
+            gain.gain.setValueAtTime(volume, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + start + duration);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + start); osc.stop(now + start + duration);
+        });
+    }
+
+    const successSound = () => playTone([[523, 0, 0.1], [659, 0.05, 0.1], [784, 0.1, 0.2]], 'triangle');
+    const errorSound = () => playTone([[220, 0, 0.2], [180, 0.1, 0.3]], 'sawtooth', 0.08);
+
+    document.getElementById('soundBtn').onclick = (e) => {
+        soundOn = !soundOn; e.target.innerText = soundOn ? '🔊' : '🔇';
+    };
+
+    function updateUI() {
+        document.getElementById('score').innerText = score;
+        const pct = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
+        document.getElementById('prog').style.width = pct + '%';
+    }
+
+    function showWeek(n, btn) {
+        document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('week' + n).classList.add('active');
+        btn.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function createMCQ(targetId, n, q, choices, correct) {
+        totalQuestions++;
+        const card = document.createElement('div');
+        card.className = 'card-item';
+        card.dataset.correct = Array.isArray(correct) ? JSON.stringify(correct) : correct;
+        card.innerHTML = `
+            <div class="q-top"><span class="q-num">${n}</span><span class="q-text">${q}</span></div>
+            <div class="choices">${choices.map(c => `<div class="choice">${c}</div>`).join('')}</div>
+        `;
+        card.querySelectorAll('.choice').forEach(btn => {
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                if (card.classList.contains('revealed')) return;
+                const isCorrect = Array.isArray(correct) ? correct.includes(btn.innerText) : btn.innerText === correct;
+                if (isCorrect) { btn.classList.add('correct'); successSound(); revealCard(card); }
+                else { btn.classList.add('wrong'); errorSound(); setTimeout(() => revealCard(card), 600); }
+            };
+        });
+        document.getElementById(targetId).appendChild(card);
+    }
+
+    function createRewrite(targetId, n, orig, bracket, ans) {
+        totalQuestions++;
+        const card = document.createElement('div');
+        card.className = 'card-item';
+        card.innerHTML = `
+            <div class="rw-box">
+                <div class="q-text"><span class="q-num">${n}</span> ${orig} <span class="rw-bracket">(${bracket})</span></div>
+                <div class="rw-ans">✅ ${ans}</div>
+            </div>
+        `;
+        card.onclick = () => revealCard(card);
+        document.getElementById(targetId).appendChild(card);
+    }
+
+    function createTranslation(targetId, n, label, q, ans, isRtl = false) {
+        totalQuestions++;
+        const card = document.createElement('div');
+        card.className = 'card-item';
+        card.innerHTML = `
+            <div class="trans-box">
+                <div class="trans-label">${label} ${n}</div>
+                <div class="q-text" style="${isRtl ? 'direction:rtl; text-align:right;' : ''}">${q}</div>
+                <div class="trans-ans" style="${!isRtl ? 'direction:rtl; text-align:right;' : ''}">✅ ${ans}</div>
+            </div>
+        `;
+        card.onclick = () => revealCard(card);
+        document.getElementById(targetId).appendChild(card);
+    }
+
+    function revealCard(card) {
+        if (card.classList.contains('revealed')) return;
+        card.classList.add('revealed');
+        if (card.querySelector('.choices')) {
+            const correctRaw = card.dataset.correct;
+            const correctArr = correctRaw.startsWith('[') ? JSON.parse(correctRaw) : [correctRaw];
+            card.querySelectorAll('.choice').forEach(c => { if (correctArr.includes(c.innerText)) c.classList.add('correct'); });
+        }
+        score++; updateUI();
+    }
+
+    function revealAll(wid) {
+        document.querySelectorAll(`#${wid} .card-item:not(.revealed)`).forEach(c => revealCard(c));
+    }
+
+    // --- DATA ---
+
+    // Week 1
+    [
+        ["All people included; creating a friendly place means …………", ["a) aggressive", "b) progressive", "c) decisive", "d) inclusive"], "d) inclusive"],
+        ["Yesterday, I watched a documentary about the ………… of animals.", ["a) version", "b) dimension", "c) diversity", "d) anniversary"], "c) diversity"],
+        ["Maha prepared all the ingredients needed ………… making the cake.", ["a) from", "b) in", "c) for", "d) out"], "c) for"],
+        ["We enjoy sharing in this charity as it ………… help for disabled people.", ["a) offers", "b) pretends", "c) disappears", "d) disbelieves"], "a) offers"],
+        ["Bees always ………… with each other to present a good example of teamwork.", ["a) cooperate", "b) cooperative", "c) cooperation", "d) cooperatively"], "a) cooperate"],
+        ["If I lived in Alexandria, I ………… a walk along the sea every night.", ["a) have", "b) will have", "c) would have", "d) would have had"], "c) would have"],
+        ["If you have a cold, …………", ["a) should see a doctor", "b) see a doctor", "c) don't see a doctor", "d) didn't see a doctor"], "b) see a doctor"],
+        ["………… enough time, I'd help you with my homework.", ["a) Have I", "b) Had I", "c) Have I had", "d) Had I had"], "b) Had I"],
+        ["If it weren't for his father, he ……………… that job.", ["a) will get", "b) won't get", "c) wouldn't get", "d) would have got"], "c) wouldn't get"],
+        ["………… enough time, I'd have helped you with my homework yesterday.", ["a) Have I", "b) Had I", "c) Have I had", "d) Had I had"], "d) Had I had"]
+    ].forEach((d, i) => createMCQ('w1q', i+1, d[0], d[1], d[2]));
+
+    [ ["She participated with us in the charity.", ["a) affected", "b) participated", "c) deleted", "d) urged"], "b) participated"],
+      ["You were left ………… despite your mistakes.", ["a) of", "b) in", "c) up", "d) out"], "d) out"],
+      ["Treating everyone justly means …………", ["a) intelligence", "b) fairness", "c) bitterness", "d) forgiveness"], "b) fairness"],
+      ["………… she to come, she would enjoy nice time.", ["a) Were", "b) Had", "c) Should", "d) Could"], "a) Were"],
+      ["Take your lunch box ………… you are hungry.", ["a) unless", "b) without", "c) in case", "d) should"], "c) in case"]
+    ].forEach((d, i) => createMCQ('w1ga', i+1, d[0], d[1], d[2]));
+
+    [ ["We didn't expect him to be ………… in the team.", ["a) included", "b) forgiven", "c) pretended", "d) recycled"], "a) included"],
+      ["By the end ………… each chapter, we do a review.", ["a) of", "b) on", "c) in", "d) for"], "a) of"],
+      ["Candidates should be ………… the same chance.", ["a) divided", "b) excluded", "c) got", "d) given"], "d) given"],
+      ["Would you join if you ………… enough time?", ["a) have", "b) had", "c) had had", "d) were having"], "b) had"],
+      ["If he hadn't done homework, he would …………", ["a) be punished", "b) have punished", "c) punish", "d) have been punished"], "d) have been punished"]
+    ].forEach((d, i) => createMCQ('w1gb', i+1, d[0], d[1], d[2]));
+
+    [ ["To ………… is to make someone part of a group.", ["a) include", "b) explode", "c) fight", "d) operate"], "a) include"],
+      ["He is so ………… and ambitious.", ["a) intolerant", "b) unintelligent", "c) urgent", "d) confident"], "d) confident"],
+      ["Winning needs to ………… more great efforts.", ["a) forget", "b) ignore", "c) conceal", "d) make"], "d) make"],
+      ["If you ………… enough time, would you come?", ["a) have", "b) had", "c) had had", "d) were having"], "a) have"],
+      ["………… they finish their task, they won't call.", ["a) Were", "b) Unless", "c) Could", "d) Had"], "b) Unless"]
+    ].forEach((d, i) => createMCQ('w1gc', i+1, d[0], d[1], d[2]));
+
+    // Week 2
+    [ ["Park built for the ………… of the area.", ["a) criminals", "b) athletes", "c) residents", "d) traders"], "c) residents"],
+      ["………… help solve a disagreement.", ["a) Teachers", "b) Mediators", "c) Volunteers", "d) Bakers"], "b) Mediators"],
+      ["Couldn't ………… the pressure of the exam.", ["a) avoid", "b) forget", "c) control", "d) handle"], "d) handle"],
+      ["Agreed to ………… the responsibility.", ["a) put off", "b) take on", "c) get over", "d) look for"], "b) take on"],
+      ["Many ………… happen when opinions differ.", ["a) chances", "b) solutions", "c) conflicts", "d) meetings"], "c) conflicts"],
+      ["Family ………… are common during holidays.", ["a) fights", "b) gatherings", "c) duties", "d) arguments"], "b) gatherings"],
+      ["Leader hadn't welcomed them, so he …………", ["a) hadn't", "b) doesn't", "c) didn't", "d) had"], "c) didn't"],
+      ["If I read in bed, I ………… asleep.", ["a) should fall", "b) fall", "c) will fall", "d) would fall"], "b) fall"],
+      ["Iron ………… if you leave it in open air.", ["a) rust", "b) will rust", "c) rusts", "d) would rust"], "c) rusts"],
+      ["If Egypt had a lot of rain, it ………… more trees.", ["a) would have", "b) will have", "c) had had", "d) may have"], "a) would have"]
+    ].forEach((d, i) => createMCQ('w2q', i+1, d[0], d[1], d[2]));
+
+    [ ["Main idea of passage?", ["a) Rural education", "b) Student difficulties", "c) Tutoring benefits", "d) Methods"], "b) Student difficulties"],
+      ['"Hinder" means …………', ["a) boast", "b) boost", "c) prevent", "d) reinforce"], "c) prevent"],
+      ["Compete in digital world by …………", ["a) Tradition", "b) Computers/Internet", "c) Memorization", "d) Tutoring"], "b) Computers/Internet"]
+    ].forEach((d, i) => createMCQ('w2read', i+1, d[0], d[1], d[2]));
+
+    [ ["………… helped us carry boxes.", ["a) strangers", "b) neighbors", "c) teachers", "d) tourists"], "b) neighbors"],
+      ["Students ………… to answer questions.", ["a) take turns", "b) run", "c) wait", "d) jump"], "a) take turns"],
+      ["I would have that mobile if I ………… enough money.", ["a) had had", "b) had", "c) have had", "d) would have"], "b) had"],
+      ["Had a ………… because instructions weren't clear. (TWO)", ["a) confusion", "b) misunderstanding", "c) agreement", "d) friendship", "e) plan"], ["a) confusion", "b) misunderstanding"]],
+      ['"Argue over" replaced by ………… (TWO)', ["a) dispute", "b) quarreled over", "c) agree on", "d) reconcile", "e) cooperate"], ["a) dispute", "b) quarreled over"]]
+    ].forEach((d, i) => createMCQ('w2ga', i+1, d[0], d[1], d[2]));
+
+    [ ["Many cultural ………… are held.", ["a) disagreements", "b) events", "c) tasks", "d) duties"], "b) events"],
+      ["Listen to experienced people to ………… wisdom.", ["a) lose", "b) gain", "c) forget", "d) waste"], "b) gain"],
+      ["Adel ………… that phone if it hadn't been expensive.", ["a) might buy", "b) might have bought", "c) will have bought", "d) had bought"], "b) might have bought"],
+      ["Opposite of fairness is ………… (TWO)", ["a) equality", "b) winning", "c) injustice", "d) honesty", "e) unfairness"], ["c) injustice", "e) unfairness"]],
+      ['Synonym of "resolve" is ………… (TWO)', ["a) solve", "b) settle", "c) create", "d) ignore", "e) worsen"], ["a) solve", "b) settle"]]
+    ].forEach((d, i) => createMCQ('w2gb', i+1, d[0], d[1], d[2]));
+
+    [ ["Principal will ………… the students.", ["a) ignore", "b) address", "c) forget", "d) escape"], "b) address"],
+      ["Asked to ………… a solution.", ["a) do", "b) suggest", "c) deny", "d) celebrate"], "b) suggest"],
+      ["If you ………… red and green, you get brown.", ["a) mixed", "b) will mix", "c) had mixed", "d) mix"], "d) mix"],
+      ['Antonym of "valued" is ………… (TWO)', ["a) respected", "b) appreciated", "c) hated", "d) worthless", "e) important"], ["c) hated", "d) worthless"]],
+      ['"Inclusive" replaced by ………… (TWO)', ["a) selfish", "b) included", "c) unfair", "d) welcoming", "e) shy"], ["b) included", "d) welcoming"]]
+    ].forEach((d, i) => createMCQ('w2gc', i+1, d[0], d[1], d[2]));
+
+    // Week 3
+    [ ["Innovation means creating ideas.", ["a) Innovation", "b) Determination", "c) Interpretation", "d) Operation"], "a) Innovation"],
+      ["Decent Life Initiative supports poor families.", ["a) Determination", "b) Present", "c) Decent", "d) Presentation"], "c) Decent"],
+      ["Increase awareness of drugs.", ["a) case", "b) law", "c) preparation", "d) awareness"], "d) awareness"],
+      ["Work pile ………… day after day.", ["a) into", "b) onto", "c) up", "d) down"], "c) up"],
+      ["Father supports when ………… difficulties.", ["a) facing", "b) ignoring", "c) disappearing", "d) believing"], "a) facing"],
+      ["You ………… buy bread; I have bought it.", ["a) mustn't", "b) needn't", "c) should", "d) have to"], "b) needn't"],
+      ["Friends ………… help each other.", ["a) needn't", "b) have", "c) don't have to", "d) should"], "d) should"],
+      ["Mother is preparing lunch. You ………… join her.", ["a) don't need to", "b) shouldn't", "c) must to", "d) had to"], "a) don't need to"],
+      ["Illegal to park. You ………… park here.", ["a) mustn't", "b) needn't", "c) have to", "d) should"], "a) mustn't"],
+      ["She ………… leave early as husband was ill.", ["a) had to", "b) must", "c) shouldn't", "d) needn't"], "a) had to"]
+    ].forEach((d, i) => createMCQ('w3q', i+1, d[0], d[1], d[2]));
+
+    [ ["Why join acrobats?", "To survive and earn money.", "Reason"],
+      ["Missing the Carantic?", "Delayed journey to Yokohama.", "Problem"],
+      ["Reward John Bunsby?", "For helping reach Shanghai quickly.", "Reward"],
+      ["Storm danger/hope?", "Danger to life, hope to reach on time.", "Analysis"],
+      ["Responsible for Aouda?", "She was alone and he promised protection.", "Logic"]
+    ].forEach((d, i) => createRewrite('w3reader', i+1, d[0], d[2], d[1]));
+
+    [ ["Forbidden to drive without licence.", "must", "You must not drive a car without a driving licence."],
+      ["Drivers must follow rules.", "necessity", "It is a necessity for drivers to follow traffic rules."],
+      ["Good idea to help housework.", "should", "You should help with the housework."],
+      ["Shouldn't stay up late.", "inadvisable", "It is inadvisable to stay up late."],
+      ["Must take medicine.", "has to", "Adham has to take the medicine on time."]
+    ].forEach((d, i) => createRewrite('w3ga', i+1, d[0], d[1], d[2]));
+
+    [ ["Needn't wash car again.", "don't", "They don't need to wash their car again."],
+      ["Necessary to come on time.", "must", "I must come on time."],
+      ["Mustn't drive without seatbelt.", "forbidden", "It is forbidden to drive without fastening your seatbelt."],
+      ["Should have healthy diet.", "If", "If you want to stay healthy, you should have a healthy diet."],
+      ["Necessary not to waste time.", "mustn't", "Students mustn't waste their time."]
+    ].forEach((d, i) => createRewrite('w3gb', i+1, d[0], d[1], d[2]));
+
+    [ ["Necessary to renew passport.", "have to", "You have to renew your passport."],
+      ["Mustn't ignore rules.", "forbidden", "It is forbidden to ignore school rules."],
+      ["Necessary to come at 5?", "Do...?", "Do they have to come at 5 o'clock?"],
+      ["Had to attend yesterday.", "necessary", "It was necessary for you to attend the meeting yesterday."],
+      ["Regretted refusing job.", "should", "She should not have refused the new job."]
+    ].forEach((d, i) => createRewrite('w3gc', i+1, d[0], d[1], d[2]));
+
+    // Week 4
+    [
+        ["Good ………… always needs respect.", ["a) fight", "b) communication", "c) dispute", "d) challenge"], "b) communication"],
+        ["………… is the first step to discovery.", ["a) Habit", "b) Gathering", "c) Duty", "d) Curiosity"], "d) Curiosity"],
+        ['"No mountain is too high" means …………', ["a) overcome challenges", "b) dangerous", "c) impossible", "d) powerful"], "a) overcome challenges"],
+        ["Continue despite difficulties is …………", ["a) enthusiasm", "b) innovation", "c) persistence", "d) teamwork"], "c) persistence"],
+        ["Eagerness for learning is …………", ["a) enthusiasm", "b) obstacles", "c) cooperation", "d) recycling"], "a) enthusiasm"],
+        ["Someone who makes positive differences is a …………", ["a) Change Maker", "b) Policy Maker", "c) Game Changer", "d) Play Maker"], "a) Change Maker"],
+        ["Campaign poster title ideally is …………", ["a) Unrelated", "b) Long", "c) Clear and powerful", "d) Funny"], "c) Clear and powerful"],
+        ["Improve your ………… with activities.", ["a) violence", "b) obstacles", "c) skills", "d) enthusiasm"], "c) skills"],
+        ["Everyone faces ………… to reach goals.", ["a) obstacles", "b) cooperation", "c) recycling", "d) awareness"], "a) obstacles"],
+        ["Success needs hard work and …………", ["a) perseverance", "b) separation", "c) equality", "d) obstacles"], "a) perseverance"]
+    ].forEach((d, i) => createMCQ('w4q', i+1, d[0], d[1], d[2]));
+
+    createTranslation('w4trans', 1, "Ar → En", "الماء أصل الحياة لذا يجب أن نحافظ على كل قطرة ماء.", "Water is the source of life. We must keep every drop of it.", true);
+    createTranslation('w4trans', 2, "Ar → En", "الاحتباس الحراري هو الزيادة في درجة الحرارة في النظام المناخي.", "Global warming is the long-term rise in average temperature.", true);
+    createTranslation('w4trans', 3, "En → Ar", "We should bring up children in good manners.", "ينبغي علينا أن نربي أطفالنا على الأخلاق الجيدة.");
+    createTranslation('w4trans', 4, "En → Ar", "Most people agree there is no place like home.", "يتفق معظم الناس أنه لا يوجد مكان مثل المنزل.");
+
+    [ ["Better to ………… work and play.", ["a) separate", "b) cooperate", "c) join", "d) make"], "a) separate"],
+      ["Designing ideas needs …………", ["a) recycling", "b) violence", "c) awareness", "d) creativity"], "d) creativity"],
+      ["Anything that prevents progress is a …………", ["a) teamwork", "b) enthusiasm", "c) obstacle", "d) change-maker"], "c) obstacle"],
+      ["I can hear you. You ………… shout.", ["a) prohibited", "b) forbidden", "c) not allowed", "d) don't have to"], "d) don't have to"],
+      ["Students ………… work together.", ["a) must", "b) shouldn't", "c) can't", "d) don't have to"], "a) must"]
+    ].forEach((d, i) => createMCQ('w4ga', i+1, d[0], d[1], d[2]));
+
+    [ ["Good ………… among members makes projects easier.", ["a) eagerness", "b) enthusiasm", "c) recognition", "d) cooperation"], "d) cooperation"],
+      ["………… thinking helps solve problems.", ["a) Creative", "b) Destructive", "c) Separate", "d) Recycling"], "a) Creative"],
+      ["Innovation means creating solutions.", ["a) Campaign", "b) Innovation", "c) Note-taking", "d) Funding"], "b) Innovation"],
+      ["Students ………… respect others.", ["a) can't", "b) shouldn't", "c) must", "d) don't have to"], "c) must"],
+      ["Sara ………… work hard at university.", ["a) might", "b) must", "c) can", "d) had to"], "b) must"]
+    ].forEach((d, i) => createMCQ('w4gb', i+1, d[0], d[1], d[2]));
+
+    [ ["Starts with raising …………", ["a) awareness", "b) creativity", "c) permission", "d) skill"], "a) awareness"],
+      ["Faster because of good …………", ["a) obstacles", "b) teamwork", "c) quarrels", "d) household"], "b) teamwork"],
+      ["Eagerness and lively interest is …………", ["a) Enthusiasm", "b) Innovation", "c) Negligence", "d) Separation"], "a) Enthusiasm"],
+      ["They ………… test the app carefully.", ["a) must", "b) can", "c) might", "d) should"], "a) must"],
+      ["Don't wait for permission; just begin!", ["a) must", "b) don't have to", "c) might", "d) should"], "b) don't have to"]
+    ].forEach((d, i) => createMCQ('w4gc', i+1, d[0], d[1], d[2]));
+
+    // Week 5
+    [
+        ["Kindness toward others is …………", ["a) cruelty", "b) violence", "c) compassion", "d) admiration"], "c) compassion"],
+        ["Her kind ………… made everyone feel welcome.", ["a) noise", "b) gesture", "c) punishment", "d) delay"], "b) gesture"],
+        ["Teacher's story was ………… and motivated.", ["a) boring", "b) confusing", "c) inspiring", "d) dull"], "c) inspiring"],
+        ["Family ………… to gather for dinner.", ["a) tradition", "b) costume", "c) argument", "d) accident"], "a) tradition"],
+        ["City's ………… looked beautiful at sunset.", ["a) forest", "b) garden", "c) ocean", "d) skyline"], "d) skyline"],
+        ["Food here ……… really good!", ["a) is tasted", "b) is tasting", "c) tasting", "d) tastes"], "d) tastes"],
+        ["Scientists ………… world is getting hotter.", ["a) are thinking", "b) are thought", "c) think", "d) thinks"], "c) think"],
+        ["Sister ………… very helpful today.", ["a) is", "b) is being", "c) had been", "d) will be"], "b) is being"],
+        ["Verb 'have' in lunch is a ………… verb.", ["a) order", "b) sense", "c) action", "d) command"], "c) action"],
+        ["I ………… a boy in the room; he is sleeping.", ["a) am seeing", "b) saw", "c) can see", "d) had seen"], "b) saw"]
+    ].forEach((d, i) => createMCQ('w5perf', i+1, d[0], d[1], d[2]));
+
+    [ ["Tired that he …………", ["a) went to bed", "b) left", "c) wished to be sleeping", "d) never returned"], "c) wished to be sleeping"],
+      ["Uncle interested in …………", ["a) stories", "b) adventure", "c) drawing", "d) sailing"], "b) adventure"],
+      ['"He" refers to …………', ["a) writer", "b) uncle", "c) brother", "d) reader"], "b) uncle"],
+      ['"Collapsed" means …………', ["a) built", "b) damaged", "c) restored", "d) called"], "b) damaged"],
+      ["Uncle and writer ………… the adventure.", ["a) admired", "b) adored", "c) hated", "d) praised"], "c) hated"],
+      ["Cottage owned by …………", ["a) uncle", "b) brother", "c) writer", "d) stranger"], "a) uncle"],
+      ["Cottage was ………… place.", ["a) luxurious", "b) uncomfortable", "c) splendid", "d) invaluable"], "b) uncomfortable"]
+    ].forEach((d, i) => createMCQ('w5read', i+1, d[0], d[1], d[2]));
+
+    [ ["Amal doesn't own this tablet.", "belong", "This tablet doesn't belong to Amal."],
+      ["Behaving strangely today.", "being", "He is being strange today."],
+      ["Fresh food is delicious.", "taste", "Fresh food tastes delicious."],
+      ["Bag has five books.", "There...", "There are five books in my bag."],
+      ["Red bag is Nada's.", "own", "Nada owns the red bag."]
+    ].forEach((d, i) => createRewrite('w5ga', i+1, d[0], d[1], d[2]));
+
+    [ ["Doesn't like eating pizza.", "enjoys", "My father doesn't enjoy eating pizza."],
+      ["Ola is the owner.", "belong", "The house belongs to Ola."],
+      ["Car has nice smell.", "smell", "Ali's car smells nice."],
+      ["Prefer playing to watching.", "prefer", "Ali prefers playing football to watching it."],
+      ["Think answer is correct.", "seem", "This answer seems correct to me."]
+    ].forEach((d, i) => createRewrite('w5gb', i+1, d[0], d[1], d[2]));
+
+    [ ["Homework is difficult.", "seems", "The homework seems difficult to Zeinab."],
+      ["Nervous these days.", "being", "He is being nervous these days."],
+      ["Box weighs 5kg.", "weight", "The weight of the box is five kilograms."],
+      ["House has two rooms.", "contain", "Ali's house contains two rooms."],
+      ["Drinking tea over coffee.", "better than", "I like drinking tea better than coffee."]
+    ].forEach((d, i) => createRewrite('w5gc', i+1, d[0], d[1], d[2]));
+
+    // Week 6
+    [
+        ["Buildings against sky is …………", ["a) deadline", "b) skyline", "c) operation", "d) employee"], "b) skyline"],
+        ["Fans ………… the pitch after match.", ["a) invented", "b) avoided", "c) neglected", "d) invaded"], "d) invaded"],
+        ["Tried to hide his …………", ["a) emotions", "b) victims", "c) diaries", "d) motions"], "a) emotions"],
+        ["Flashes of ………… to break seriousness.", ["a) amazement", "b) stress", "c) humor", "d) sorrow"], "c) humor"],
+        ["Farm passed ………… to my father.", ["a) into", "b) down", "c) up", "d) about"], "b) down"],
+        ["Glass ………… cold water.", ["a) is containing", "b) contains", "c) contain", "d) containing"], "b) contains"],
+        ["Man………… 3kg of rice now.", ["a) weigh", "b) is weighing", "c) weights", "d) weighing"], "b) is weighing"],
+        ["What ………… of the novel?", ["a) thinking", "b) you thinking", "c) do you think", "d) were you thinking"], "c) do you think"],
+        ["Blanket really ………… soft.", ["a) feels", "b) feel", "c) is feeling", "d) are feeling"], "a) feels"],
+        ["Used to have small, now he ………… big.", ["a) had", "b) is having", "c) having", "d) has"], "d) has"]
+    ].forEach((d, i) => createMCQ('w6perf', i+1, d[0], d[1], d[2]));
+
+    [
+        ["Synonyms of 'compassion' (TWO)", ["a) joy", "b) sorrow", "c) sympathy", "d) empathy", "e) stress"], ["c) sympathy", "d) empathy"]],
+        ["Opposites of 'invisible' (TWO)", ["a) noticeable", "b) visible", "c) clean", "d) hidden", "e) puzzling"], ["a) noticeable", "b) visible"]],
+        ['Words for "gather" (TWO)', ["a) assemble", "b) separate", "c) collect", "d) scatter", "e) refuse"], ["a) assemble", "c) collect"]],
+        ["Antonyms of 'tradition' (TWO)", ["a) invitation", "b) possibility", "c) innovation", "d) modernity", "e) competition"], ["c) innovation", "d) modernity"]],
+        ['"Inspiring" means (TWO)', ["a) discouraging", "b) motivated", "c) confusing", "d) encouraging", "e) motivating"], ["d) encouraging", "e) motivating"]]
+    ].forEach((d, i) => createMCQ('w6hw', i+1, d[0], d[1], d[2]));
+
+    [ ["Movement of hands is a …………", ["a) interview", "b) skyline", "c) passion", "d) gesture"], "d) gesture"],
+      ["Would you join …………?", ["a) up", "b) down", "c) in", "d) out"], "c) in"],
+      ["Bag of rice ………… 5kg.", ["a) weigh", "b) weighs", "c) is weighing", "d) weighing"], "b) weighs"],
+      ["What ………… about now?", ["a) are you thinking", "b) you are thinking", "c) do you think", "d) you think"], "a) are you thinking"],
+      ["He ………… difficulties now.", ["a) is having", "b) has", "c) has had", "d) was having"], "a) is having"]
+    ].forEach((d, i) => createMCQ('w6ga', i+1, d[0], d[1], d[2]));
+
+    [ ["Used to ………… tales to escape.", ["a) invent", "b) invite", "c) disappoint", "d) discourage"], "a) invent"],
+      ["Spread ………… many parts.", ["a) of", "b) down", "c) in", "d) to"], "c) in"],
+      ["Great projects ………… attention.", ["a) attracted", "b) attacked", "c) distracted", "d) compared"], "a) attracted"],
+      ["Sameh ………… lunch now.", ["a) have", "b) has", "c) is having", "d) have had"], "c) is having"],
+      ["Documentary ………… exciting!", ["a) is sounding", "b) sounds", "c) sound", "d) is sound"], "b) sounds"]
+    ].forEach((d, i) => createMCQ('w6gb', i+1, d[0], d[1], d[2]));
+
+    [ ["Showing care is …………", ["a) Extension", "b) Compassion", "c) Division", "d) Mission"], "b) Compassion"],
+      ["Pigeons ………… peace.", ["a) fights", "b) hate", "c) symbolize", "d) hinder"], "c) symbolize"],
+      ["Ran ………… revising for five hours.", ["a) to", "b) down", "c) on", "d) off"], "c) on"],
+      ["Juice ………… nice.", ["a) taste", "b) tastes", "c) is tasting", "d) is being tasted"], "b) tastes"],
+      ["Flower ………… very good.", ["a) smells", "b) is smelling", "c) was smelling", "d) isn't smelling"], "a) smells"]
+    ].forEach((d, i) => createMCQ('w6gc', i+1, d[0], d[1], d[2]));
+
+    updateUI();
+</script>
+</body>
+</html>
